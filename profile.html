@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BlueShield Cyber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-heading">
+        <div class="container">
+            <h1>My Profile</h1>
+            <p>View your BlueShield Cyber account information.</p>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="container">
+            <div class="profile-card">
+                <div class="flex items-center gap-4 mb-7">
+                    <img src="/images/blueshield-logo.jpg"
+                         alt="BlueShield Cyber logo"
+                         class="w-16 h-16 object-contain rounded-xl">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">
+                            Account Information
+                        </h2>
+                        <p class="muted">Your registered account details.</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail">
+                    <strong>Full Name</strong>
+                    <span id="profile-name">Loading...</span>
+                </div>
+
+                <div class="profile-detail">
+                    <strong>Username</strong>
+                    <span id="profile-username">Loading...</span>
+                </div>
+
+                <div class="profile-detail">
+                    <strong>Email Address</strong>
+                    <span id="profile-email">Loading...</span>
+                </div>
+
+                <p id="profile-message" class="form-message mt-4"></p>
+
+                <div class="flex flex-wrap gap-3 mt-7">
+                    <a href="/dashboard" class="button">Go to Dashboard</a>
+                    <button type="button" class="button button-secondary"
+                            data-logout>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
+            </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+        </div>
+    </div>
+</footer>
+
+<script src="/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const response = await fetch("/api/auth/me");
+        const data = await response.json();
+
+        if (!data.loggedIn || !data.user) {
+            window.location.href = "/login.html";
+            return;
+        }
+
+        document.getElementById("profile-name").textContent =
+            data.user.full_name || "Not provided";
+
+        document.getElementById("profile-username").textContent =
+            data.user.username || "Not provided";
+
+        document.getElementById("profile-email").textContent =
+            data.user.email || "Not provided";
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+        document.getElementById("profile-message").textContent =
+            "Unable to load your account information.";
+    }
+});
+</script>
+</body>
+</html>

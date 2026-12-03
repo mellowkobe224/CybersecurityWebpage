@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BlueShield Cyber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-heading">
+        <div class="container">
+            <h1>My Cybersecurity Dashboard</h1>
+            <p>
+                Create and manage your personal cybersecurity
+                learning resources.
+            </p>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="container">
+            <div class="dashboard-layout">
+
+                <section class="dashboard-panel">
+                    <h2 id="form-heading">Create a Resource</h2>
+
+                    <form id="resource-form">
+                        <div class="form-group">
+                            <label for="form-title">Resource Title</label>
+                            <input
+                                type="text"
+                                id="form-title"
+                                name="title"
+                                placeholder="Example: Network Security Basics"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-category">Category</label>
+                            <select id="form-category" name="category" required>
+                                <option value="">Choose a category</option>
+                                <option value="Networking">Networking</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                                <option value="Certifications">Certifications</option>
+                                <option value="Career Development">Career Development</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-description">Description</label>
+                            <textarea
+                                id="form-description"
+                                name="description"
+                                placeholder="Describe what you want to learn or remember..."
+                                required></textarea>
+                        </div>
+
+                        <p id="resource-message" class="form-message"
+                           role="status"></p>
+
+                        <button type="submit" id="save-resource" class="button">
+                            Save Resource
+                        </button>
+
+                        <button type="button" id="cancel-edit"
+                                class="button button-secondary mt-3"
+                                style="display:none">
+                            Cancel Edit
+                        </button>
+                    </form>
+                </section>
+
+                <section class="dashboard-panel">
+                    <div class="flex justify-between items-center flex-wrap gap-3 mb-5">
+                        <div>
+                            <h2 class="mb-1">My Saved Resources</h2>
+                            <p class="muted text-sm">
+                                Resources saved to your account.
+                            </p>
+                        </div>
+                        <button type="button" class="button button-secondary"
+                                id="refresh-resources">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div id="resource-list">
+                        <p class="muted">Loading your resources...</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
+            </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+        </div>
+    </div>
+</footer>
+
+<script src="/app.js"></script>
+<script src="/dashboard.js"></script>
+</body>
+</html>
