@@ -1,182 +1,159 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>BlueShield Cyber | Home</title>
-
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-    <!-- Website Header and Navigation -->
-    <header>
-        <nav class="navbar">
-
-            <a href="index.html" class="logo">BlueShield Cyber</a>
-
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="careers.html">Careers</a>
-                <a href="skills.html">Skills</a>
-                <a href="about.html">About</a>
-                <a href="register.html">Register</a>
-                <a href="login.html">Login</a>
-
-                <!-- Opens the logged-in user's profile page -->
-                <a href="/profile">My Profile</a>
-            </div>
-
-            <!-- Dark mode button -->
-            <button id="theme_toggler" type="button">
-                Dark Mode
-            </button>
-
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
         </nav>
-    </header>
+    </div>
+</header>
 
-    <!-- Main Homepage Content -->
-    <main>
-
-        <!-- Hero Section -->
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <h1>Welcome to BlueShield Cyber</h1>
-
-                <p>
-                    Explore the world of cybersecurity and learn about
-                    the careers, skills, and knowledge needed to protect
-                    digital information.
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <p class="uppercase tracking-widest text-sm font-bold text-blue-200 mb-4">
+                    Cybersecurity Education & Career Awareness
                 </p>
-
-                <a href="careers.html" class="auth-button">
-                    Explore Cybersecurity Careers
-                </a>
-
+                <h1>Explore the World of Cybersecurity.</h1>
+                <p>
+                    Learn about cybersecurity careers, develop essential
+                    technical skills, and understand how professionals
+                    protect information and digital systems.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="/careers.html" class="button">Explore Careers</a>
+                    <a href="/skills.html" class="button button-secondary">Discover Skills</a>
+                </div>
             </div>
 
-            <img
-                src="images/cybersecurity-shield.jpg"
-                alt="Cybersecurity shield representing digital protection"
-                class="hero-image">
+            <div>
+                <img class="hero-image"
+                     src="/images/cybersecurity-shield.jpg"
+                     alt="Cybersecurity shield representing digital protection">
+            </div>
+        </div>
+    </section>
 
-        </section>
-
-        <!-- Introduction Section -->
-        <section class="content-section">
-
-            <h2>Protecting the Digital World</h2>
-
-            <p>
-                Cybersecurity is the practice of protecting computers,
-                networks, systems, and sensitive information from
-                unauthorized access and cyberattacks.
-            </p>
-
-            <p>
-                As technology continues to develop, organizations
-                increasingly depend on cybersecurity professionals
-                to protect their digital resources.
-            </p>
-
-            <p>
-                BlueShield Cyber provides information about cybersecurity
-                careers, important technical skills, and ways to begin
-                learning about this growing field.
-            </p>
-
-        </section>
-
-        <!-- Website Features -->
-        <section class="content-section">
-
-            <h2>Explore BlueShield Cyber</h2>
-
-            <div class="card-container">
-
-                <div class="card">
-                    <img
-                        src="images/cybersecurity-career.jpg"
-                        alt="Cybersecurity career information">
-
-                    <h3>Cybersecurity Careers</h3>
-
-                    <p>
-                        Discover different career opportunities
-                        within the cybersecurity industry.
-                    </p>
-
-                    <a href="careers.html">Learn More</a>
-                </div>
-
-                <div class="card">
-                    <img
-                        src="images/cybersecurity-skills.jpg"
-                        alt="Cybersecurity technical skills">
-
-                    <h3>Cybersecurity Skills</h3>
-
-                    <p>
-                        Learn about the technical and professional
-                        skills needed in cybersecurity.
-                    </p>
-
-                    <a href="skills.html">Learn More</a>
-                </div>
-
-                <div class="card">
-
-                    <h3>About Us</h3>
-
-                    <p>
-                        Learn more about BlueShield Cyber and
-                        the purpose of this website.
-                    </p>
-
-                    <a href="about.html">Learn More</a>
-
-                </div>
-
+    <section class="page-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Explore BlueShield Cyber</h2>
+                <p>
+                    Discover the different areas of cybersecurity and
+                    learn what it takes to enter this growing field.
+                </p>
             </div>
 
-        </section>
+            <div class="card-grid">
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>About Cybersecurity</h3>
+                        <p>
+                            Understand the purpose of cybersecurity and
+                            why protecting digital information matters.
+                        </p>
+                        <a href="/about.html" class="inline-block mt-5 font-bold">Learn more →</a>
+                    </div>
+                </article>
 
-        <!-- Account Section -->
-        <section class="content-section">
+                <article class="content-card">
+                    <img class="content-card-image"
+                         src="/images/cybersecurity-career.jpg"
+                         alt="Cybersecurity career and professional technology environment">
+                    <div class="content-card-body">
+                        <h3>Career Opportunities</h3>
+                        <p>
+                            Explore career paths such as security analyst,
+                            penetration tester, and security engineer.
+                        </p>
+                        <a href="/careers.html" class="inline-block mt-5 font-bold">Explore careers →</a>
+                    </div>
+                </article>
 
-            <h2>Join BlueShield Cyber</h2>
+                <article class="content-card">
+                    <img class="content-card-image"
+                         src="/images/cybersecurity-skills.jpg"
+                         alt="Cybersecurity skills and technical learning">
+                    <div class="content-card-body">
+                        <h3>Important Skills</h3>
+                        <p>
+                            Learn about networking, programming,
+                            problem-solving, and security fundamentals.
+                        </p>
+                        <a href="/skills.html" class="inline-block mt-5 font-bold">View skills →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
-            <p>
-                Create an account or log in to access your
-                BlueShield Cyber profile.
-            </p>
+    <section class="page-section bg-white">
+        <div class="container feature-grid">
+            <div class="feature-copy">
+                <h2>Build Your Cybersecurity Knowledge</h2>
+                <p>
+                    BlueShield Cyber provides information about the
+                    cybersecurity industry, career opportunities, and
+                    the technical abilities that help professionals
+                    protect networks, applications, and information.
+                </p>
+                <a href="/register.html" class="button mt-3">Create an Account</a>
+            </div>
+            <div class="info-panel">
+                <h3 class="text-xl font-bold mb-3">What You Can Explore</h3>
+                <ul class="list-disc pl-6 text-slate-600 space-y-2">
+                    <li>Cybersecurity career paths</li>
+                    <li>Technical and professional skills</li>
+                    <li>Security concepts and best practices</li>
+                    <li>Personalized resources through your account</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
 
-            <a href="register.html" class="auth-button">
-                Create an Account
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
             </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html">Login</a>
+        </div>
+    </div>
+</footer>
 
-            <a href="login.html" class="auth-button">
-                Log In
-            </a>
-
-        </section>
-
-    </main>
-
-    <!-- Website Footer -->
-    <footer>
-        <p>&copy; 2026 BlueShield Cyber. All rights reserved.</p>
-    </footer>
-
-    <!-- Website JavaScript -->
-    <script src="script.js"></script>
-
+<script src="/app.js"></script>
 </body>
-
 </html>
