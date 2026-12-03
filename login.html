@@ -5,70 +5,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | BlueShield Cyber</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo">BlueShield Cyber</a>
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
+        </nav>
+    </div>
+</header>
 
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="careers.html">Careers</a>
-                <a href="skills.html">Skills</a>
-                <a href="about.html">About</a>
-                <a href="register.html">Sign Up</a>
+<main class="form-section">
+    <section class="form-card">
+        <div class="text-center mb-6">
+            <img src="/images/blueshield-logo.jpg"
+                 alt="BlueShield Cyber logo"
+                 class="w-16 h-16 object-contain mx-auto mb-4 rounded-lg">
+            <p class="text-sm uppercase tracking-widest font-bold text-blue-700">
+                Welcome Back
+            </p>
+            <h1>Sign In</h1>
+            <p class="form-intro">
+                Log in to access your BlueShield Cyber account and resources.
+            </p>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required>
             </div>
 
-            <button id="theme_toggler" type="button">Dark Mode</button>
-        </nav>
-    </header>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+            </div>
 
-    <main class="auth-page">
-        <section class="auth-container">
+            <p id="login-message" class="form-message" role="alert"></p>
 
-            <h1>Welcome Back</h1>
+            <button type="submit" class="button">
+                Login to Your Account
+            </button>
+        </form>
 
-            <p class="auth-description">
-                Log in to your BlueShield Cyber account.
-            </p>
+        <p class="form-footnote">
+            Don't have an account?
+            <a href="/register.html" class="font-bold">Create one here</a>.
+        </p>
+    </section>
+</main>
 
-            <!-- Login form sends credentials to the server -->
-            <form action="/login" method="POST" class="auth-form">
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
+            </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+        </div>
+    </div>
+</footer>
 
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username"
-                           placeholder="Enter your username" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password"
-                           placeholder="Enter your password" required>
-                </div>
-
-                <button type="submit" class="auth-button">
-                    Log In
-                </button>
-
-            </form>
-
-            <p class="auth-switch">
-                Don't have an account?
-                <a href="register.html">Create an account</a>
-            </p>
-
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 BlueShield Cyber. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
-
+<script src="/auth.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
