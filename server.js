@@ -1,549 +1,608 @@
 require("dotenv").config();
 
 const express = require("express");
-const mysql = require("mysql2/promise");
-const crypto = require("crypto");
-const bcrypt = require("bcryptjs");
 const session = require("express-session");
+const mysql = require("mysql2/promise");
+const bcrypt = require("bcryptjs");
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Process information submitted through HTML forms
+// --------------------------------------------------
+// PROJECT FILE LOCATIONS
+// --------------------------------------------------
+
+const WEBSITE_DIR = __dirname;
+const IMAGE_DIR = path.join(WEBSITE_DIR, "images");
+
+// --------------------------------------------------
+// MIDDLEWARE
+// --------------------------------------------------
+
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// =============================================
-// SESSION CONFIGURATION
-// =============================================
+// --------------------------------------------------
+// DATABASE CONNECTION
+// --------------------------------------------------
 
-// Store login information between website requests
-app.use(session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-
-    cookie: {
-        httpOnly: true,
-        secure: false, // Use false for localhost HTTP
-        sameSite: "lax",
-        maxAge: 60 * 60 * 1000 // One hour
-    }
-}));
-
-// =============================================
-// MYSQL DATABASE CONNECTION
-// =============================================
-
-const db = mysql.createPool({
-    host: process.env.DB_HOST || "localhost",
-    port: Number(process.env.DB_PORT) || 3306,
-    user: process.env.DB_USER || "root",
+const pool = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: "cybersecurity_website_db",
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT || 3306,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
 
-// =============================================
-// WEBSITE FILE ROUTES
-// =============================================
+// --------------------------------------------------
+// SESSION CONFIGURATION
+// --------------------------------------------------
 
-// Serve existing website pages
-const publicFiles = {
-    "/": "index.html",
-    "/index.html": "index.html",
-    "/careers.html": "careers.html",
-    "/skills.html": "skills.html",
-    "/about.html": "about.html",
-    "/register.html": "register.html",
-    "/login.html": "login.html"
-};
+app.use(session({
+    name: "blueshield.sid",
+    secret: process.env.SESSION_SECRET || "change-this-secret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false
+    }
+}));
 
-for (const [url, filename] of Object.entries(publicFiles)) {
-    app.get(url, (req, res) => {
-        res.sendFile(path.join(__dirname, filename));
-    });
+// --------------------------------------------------
+// AUTHENTICATION MIDDLEWARE
+// --------------------------------------------------
+
+function requireLogin(req, res, next) {
+    if (!req.session.user) {
+        return res.status(401).json({
+            success: false,
+            message: "Please log in to access this resource."
+        });
+    }
+
+    next();
 }
 
-// Serve website CSS and JavaScript files
-app.get("/style.css", (req, res) => {
-    res.sendFile(path.join(__dirname, "style.css"));
-});
+function requirePageLogin(req, res, next) {
+    if (!req.session.user) {
+        return res.redirect("/login.html");
+    }
 
-app.get("/script.js", (req, res) => {
-    res.sendFile(path.join(__dirname, "script.js"));
-});
-
-// Serve website images
-app.use("/images", express.static(path.join(__dirname, "images")));
-
-// =============================================
-// PASSWORD HASHING AND VERIFICATION
-// =============================================
-
-const HASH_ITERATIONS = 120000;
-const HASH_LENGTH = 64;
-
-// Generate a secure password hash with a random salt
-function hashPassword(password) {
-    const salt = crypto.randomBytes(16).toString("hex");
-
-    const hash = crypto.pbkdf2Sync(
-        password,
-        salt,
-        HASH_ITERATIONS,
-        HASH_LENGTH,
-        "sha512"
-    ).toString("hex");
-
-    return `pbkdf2$${HASH_ITERATIONS}$${salt}$${hash}`;
+    next();
 }
 
-// Verify a submitted password against its stored hash
-async function verifyPassword(password, storedHash) {
+// --------------------------------------------------
+// PROTECT SERVER FILES
+// --------------------------------------------------
 
-    if (!storedHash) {
-        return false;
-    }
+app.use((req, res, next) => {
+    const blockedFiles = [
+        "server.js",
+        "package.json",
+        "package-lock.json",
+        "schema.sql",
+        ".env"
+    ];
 
-    // Support older bcrypt password hashes
-    if (storedHash.startsWith("$2")) {
-        return bcrypt.compare(password, storedHash);
-    }
-
-    // Verify PBKDF2 password hashes
-    const parts = storedHash.split("$");
-
-    if (parts.length !== 4 || parts[0] !== "pbkdf2") {
-        return false;
-    }
-
-    const iterations = Number(parts[1]);
-    const salt = parts[2];
-    const originalHash = parts[3];
+    const requestedFile = path.basename(req.path);
 
     if (
-        !Number.isSafeInteger(iterations) ||
-        iterations < 1 ||
-        !/^[a-f0-9]+$/i.test(salt) ||
-        !/^[a-f0-9]+$/i.test(originalHash) ||
-        originalHash.length % 2 !== 0
+        blockedFiles.includes(requestedFile) ||
+        req.path.startsWith("/node_modules/") ||
+        req.path.startsWith("/.git/")
     ) {
-        return false;
+        return res.sendStatus(404);
     }
 
-    const newHash = crypto.pbkdf2Sync(
-        password,
-        salt,
-        iterations,
-        originalHash.length / 2,
-        "sha512"
-    );
+    next();
+});
 
-    const originalBuffer = Buffer.from(originalHash, "hex");
+// --------------------------------------------------
+// PROTECTED PAGES
+// Keep these BEFORE static file serving.
+// --------------------------------------------------
 
-    return originalBuffer.length === newHash.length &&
-        crypto.timingSafeEqual(originalBuffer, newHash);
-}
+app.get("/dashboard", requirePageLogin, (req, res) => {
+    res.sendFile(path.join(WEBSITE_DIR, "dashboard.html"));
+});
 
-// =============================================
-// HTML RESPONSE AND MESSAGE FUNCTIONS
-// =============================================
+app.get("/profile", requirePageLogin, (req, res) => {
+    res.sendFile(path.join(WEBSITE_DIR, "profile.html"));
+});
 
-// Escape special characters before displaying user information
-function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, character => {
-        const replacements = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
+// Prevent direct access to the protected HTML files.
+app.get("/dashboard.html", (req, res) => {
+    if (!req.session.user) {
+        return res.redirect("/login.html");
+    }
 
-        return replacements[character];
+    res.sendFile(path.join(WEBSITE_DIR, "dashboard.html"));
+});
+
+app.get("/profile.html", (req, res) => {
+    if (!req.session.user) {
+        return res.redirect("/login.html");
+    }
+
+    res.sendFile(path.join(WEBSITE_DIR, "profile.html"));
+});
+
+// --------------------------------------------------
+// PUBLIC HTML PAGES
+// Files are located beside server.js.
+// --------------------------------------------------
+
+const publicPages = [
+    "index.html",
+    "about.html",
+    "careers.html",
+    "skills.html",
+    "login.html",
+    "register.html"
+];
+
+publicPages.forEach(page => {
+    app.get(`/${page}`, (req, res) => {
+        res.sendFile(path.join(WEBSITE_DIR, page));
     });
-}
+});
 
-// Display registration and login success or failure messages
-function responsePage(res, title, message, success = true) {
+// Main homepage
+app.get("/", (req, res) => {
+    res.sendFile(path.join(WEBSITE_DIR, "index.html"));
+});
 
-    const heading = escapeHtml(title);
-    const safeMessage = escapeHtml(message);
-    const color = success ? "#187a42" : "#b42318";
+// --------------------------------------------------
+// CSS AND JAVASCRIPT FILES
+// --------------------------------------------------
 
-    res.status(success ? 200 : 400).send(`
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>${heading} | BlueShield Cyber</title>
-            <link rel="stylesheet" href="/style.css">
-        </head>
+const frontendFiles = [
+    "style.css",
+    "app.js",
+    "auth.js",
+    "dashboard.js"
+];
 
-        <body>
-            <header>
-                <nav class="navbar">
-                    <a href="/" class="logo">BlueShield Cyber</a>
-                </nav>
-            </header>
+frontendFiles.forEach(file => {
+    app.get(`/${file}`, (req, res) => {
+        const filePath = path.join(WEBSITE_DIR, file);
 
-            <main class="result-container">
-                <h1 style="color: ${color};">${heading}</h1>
-                <p>${safeMessage}</p>
+        if (!fs.existsSync(filePath)) {
+            return res.status(404).send(`${file} was not found.`);
+        }
 
-                <a href="/login.html" class="result-link">Login</a>
-                <a href="/register.html" class="result-link">Sign Up</a>
-                <a href="/" class="result-link">Home</a>
-            </main>
+        res.sendFile(filePath);
+    });
+});
 
-            <footer>
-                <p>&copy; 2026 BlueShield Cyber. All rights reserved.</p>
-            </footer>
-        </body>
-        </html>
-    `);
-}
+// --------------------------------------------------
+// IMAGE FILES
+// Images are located inside the images folder.
+// --------------------------------------------------
 
-// =============================================
-// SIGNUP ENDPOINT
-// =============================================
+app.use("/images", express.static(IMAGE_DIR));
 
-// Accept registration information from register.html
-app.post(["/signup", "/register"], async (req, res) => {
+// --------------------------------------------------
+// CHECK LOGIN STATUS
+// --------------------------------------------------
 
+app.get("/api/auth/me", (req, res) => {
+    if (!req.session.user) {
+        return res.json({
+            loggedIn: false,
+            user: null
+        });
+    }
+
+    res.json({
+        loggedIn: true,
+        user: req.session.user
+    });
+});
+
+// --------------------------------------------------
+// REGISTER ACCOUNT
+// --------------------------------------------------
+
+app.post("/api/auth/register", async (req, res) => {
     try {
-        // Retrieve information from the submitted form
-        const fname = (req.body.fname || "").trim();
-        const lname = (req.body.lname || "").trim();
-        const email = (req.body.email || "").trim().toLowerCase();
-        const username = (req.body.userName || "").trim();
-        const password = req.body.password || "";
+        const { full_name, username, email, password } = req.body;
 
-        // Make sure all required fields are provided
-        if (!fname || !lname || !email || !username || !password) {
-            return responsePage(
-                res,
-                "Registration Failed",
-                "Please fill in all required fields.",
-                false
-            );
+        if (!full_name || !username || !email || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Please complete every field."
+            });
         }
 
-        // Validate registration information
-        if (
-            fname.length > 100 ||
-            lname.length > 100 ||
-            email.length > 255 ||
-            username.length < 3 ||
-            username.length > 50 ||
-            !/^[a-zA-Z0-9_.-]+$/.test(username) ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-            password.length < 8
-        ) {
-            return responsePage(
-                res,
-                "Registration Failed",
-                "Check your information. Use a valid email, a username of 3-50 letters or numbers, and a password of at least 8 characters.",
-                false
-            );
+        if (password.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters."
+            });
         }
 
-        // Combine first and last name into one database field
-        const fullName = `${fname} ${lname}`;
-
-        // Check whether the username or email already exists
-        const [existingUsers] = await db.execute(
+        const [existing] = await pool.execute(
             `SELECT user_id FROM users
-             WHERE username = ? OR email = ?
-             LIMIT 1`,
+             WHERE username = ? OR email = ?`,
             [username, email]
         );
 
-        if (existingUsers.length > 0) {
-            return responsePage(
-                res,
-                "Registration Failed",
-                "That username or email is already registered.",
-                false
-            );
+        if (existing.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: "That username or email is already registered."
+            });
         }
 
-        // Hash the password before saving it
-        const passwordHash = hashPassword(password);
+        const passwordHash = await bcrypt.hash(password, 12);
 
-        // Insert the new account into the existing users table
-        await db.execute(
+        const [result] = await pool.execute(
             `INSERT INTO users
              (full_name, username, email, password_hash)
              VALUES (?, ?, ?, ?)`,
-            [fullName, username, email, passwordHash]
+            [full_name, username, email, passwordHash]
         );
 
-        // Display successful registration message
-        return responsePage(
-            res,
-            "Registration Successful!",
-            "Your BlueShield Cyber account has been created. You can now log in.",
-            true
-        );
+        req.session.regenerate(error => {
+            if (error) {
+                console.error("Session error:", error);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Account created, but login could not be started."
+                });
+            }
+
+            req.session.user = {
+                user_id: result.insertId,
+                full_name,
+                username,
+                email
+            };
+
+            req.session.save(error => {
+                if (error) {
+                    console.error("Session save error:", error);
+
+                    return res.status(500).json({
+                        success: false,
+                        message: "Account created, but session could not be saved."
+                    });
+                }
+
+                res.status(201).json({
+                    success: true,
+                    message: "Account created successfully."
+                });
+            });
+        });
 
     } catch (error) {
-        console.error("Signup error:", error);
+        console.error("Registration error:", error);
 
-        if (error.code === "ER_DUP_ENTRY") {
-            return responsePage(
-                res,
-                "Registration Failed",
-                "That username or email is already in use.",
-                false
-            );
-        }
-
-        return responsePage(
-            res,
-            "Registration Error",
-            "Something went wrong while creating your account. Check the server terminal.",
-            false
-        );
+        res.status(500).json({
+            success: false,
+            message: "Could not register your account."
+        });
     }
 });
 
-// =============================================
-// LOGIN ENDPOINT
-// =============================================
+// --------------------------------------------------
+// LOGIN
+// --------------------------------------------------
 
-// Verify the user's credentials and create a session
-app.post("/login", async (req, res) => {
-
+app.post("/api/auth/login", async (req, res) => {
     try {
-        // Read username and password from login form
-        const username = (req.body.username || "").trim();
-        const password = req.body.password || "";
+        const { email, password } = req.body;
 
-        // Check that both fields are filled out
-        if (!username || !password) {
-            return responsePage(
-                res,
-                "Login Failed",
-                "Please enter your username and password.",
-                false
-            );
+        if (!email || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Enter your email and password."
+            });
         }
 
-        // Find the account in the database
-        const [users] = await db.execute(
-            `SELECT user_id, full_name, username, password_hash
+        const [users] = await pool.execute(
+            `SELECT user_id, full_name, username, email, password_hash
              FROM users
-             WHERE username = ?
-             LIMIT 1`,
-            [username]
+             WHERE email = ?`,
+            [email]
         );
 
-        // Reject login if the username does not exist
         if (users.length === 0) {
-            return responsePage(
-                res,
-                "Login Failed",
-                "The login credentials were incorrect. Please try again.",
-                false
-            );
+            return res.status(401).json({
+                success: false,
+                message: "Incorrect email or password."
+            });
         }
 
         const user = users[0];
 
-        // Compare the entered password with the stored hash
-        const passwordMatches = await verifyPassword(
+        const passwordMatches = await bcrypt.compare(
             password,
             user.password_hash
         );
 
         if (!passwordMatches) {
-            return responsePage(
-                res,
-                "Login Failed",
-                "The login credentials were incorrect. Please try again.",
-                false
-            );
+            return res.status(401).json({
+                success: false,
+                message: "Incorrect email or password."
+            });
         }
 
-        // Regenerate the session ID after successful authentication
-        await new Promise((resolve, reject) => {
-            req.session.regenerate(error => {
-                if (error) reject(error);
-                else resolve();
-            });
-        });
+        req.session.regenerate(error => {
+            if (error) {
+                console.error("Session error:", error);
 
-        // Store the logged-in user's information in the session
-        req.session.user = {
-            user_id: user.user_id,
-            username: user.username,
-            full_name: user.full_name
-        };
+                return res.status(500).json({
+                    success: false,
+                    message: "Could not start your session."
+                });
+            }
 
-        // Save the session before redirecting
-        await new Promise((resolve, reject) => {
+            req.session.user = {
+                user_id: user.user_id,
+                full_name: user.full_name,
+                username: user.username,
+                email: user.email
+            };
+
             req.session.save(error => {
-                if (error) reject(error);
-                else resolve();
+                if (error) {
+                    console.error("Session save error:", error);
+
+                    return res.status(500).json({
+                        success: false,
+                        message: "Could not save your session."
+                    });
+                }
+
+                res.json({
+                    success: true,
+                    message: "Login successful."
+                });
             });
         });
-
-        // Send the logged-in user to their profile
-        return res.redirect("/profile");
 
     } catch (error) {
         console.error("Login error:", error);
 
-        return responsePage(
-            res,
-            "Login Error",
-            "Something went wrong while logging in. Check the server terminal.",
-            false
-        );
+        res.status(500).json({
+            success: false,
+            message: "Could not log in."
+        });
     }
 });
 
-// =============================================
-// PROFILE ENDPOINT
-// =============================================
+// --------------------------------------------------
+// LOGOUT
+// --------------------------------------------------
 
-// Display the username stored in the current user's session
-app.get("/profile", (req, res) => {
-
-    // Only logged-in users can access the profile
-    if (!req.session.user) {
-        return res.redirect("/login.html");
-    }
-
-    // Retrieve and safely display user information from the session
-    const username = escapeHtml(req.session.user.username);
-    const fullName = escapeHtml(req.session.user.full_name);
-
-    // Display the user's profile page
-    res.send(`
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-            <title>My Profile | BlueShield Cyber</title>
-
-            <link rel="stylesheet" href="/style.css">
-        </head>
-
-        <body>
-
-            <header>
-                <nav class="navbar">
-                    <a href="/" class="logo">BlueShield Cyber</a>
-
-                    <div class="nav-links">
-                        <a href="/">Home</a>
-                        <a href="/careers.html">Careers</a>
-                        <a href="/skills.html">Skills</a>
-                        <a href="/about.html">About</a>
-                        <a href="/logout">Logout</a>
-                    </div>
-                </nav>
-            </header>
-
-            <main class="auth-page">
-                <section class="auth-container">
-
-                    <h1>My Profile</h1>
-
-                    <p class="auth-description">
-                        Welcome to your BlueShield Cyber account!
-                    </p>
-
-                    <div class="profile-details">
-                        <h2>Account Information</h2>
-
-                        <p><strong>Full Name:</strong> ${fullName}</p>
-
-                        <p><strong>Username:</strong> ${username}</p>
-
-                        <p>You are currently logged in.</p>
-                    </div>
-
-                    <!-- Link to destroy the current login session -->
-                    <a href="/logout" class="auth-button profile-logout">
-                        Log Out
-                    </a>
-
-                </section>
-            </main>
-
-            <footer>
-                <p>&copy; 2026 BlueShield Cyber. All rights reserved.</p>
-            </footer>
-
-        </body>
-        </html>
-    `);
-});
-
-// =============================================
-// LOGOUT ENDPOINT
-// =============================================
-
-// Destroy the user's session when the logout link is clicked
-app.get("/logout", (req, res) => {
-
-    // Remove the session from the session store
+app.post("/api/auth/logout", (req, res) => {
     req.session.destroy(error => {
-
         if (error) {
             console.error("Logout error:", error);
 
-            return res.status(500).send(
-                "Unable to log out. Please try again."
-            );
+            return res.status(500).json({
+                success: false,
+                message: "Could not log out."
+            });
         }
 
-        // Remove the session cookie from the browser
-        res.clearCookie("connect.sid", {
-            path: "/",
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax"
-        });
+        res.clearCookie("blueshield.sid");
 
-        // Return the user to the login page
-        res.redirect("/login.html");
+        res.json({
+            success: true,
+            message: "You have logged out."
+        });
     });
 });
 
-// =============================================
-// START SERVER
-// =============================================
+// --------------------------------------------------
+// READ RESOURCES
+// --------------------------------------------------
 
-async function startServer() {
-
+app.get("/api/resources", requireLogin, async (req, res) => {
     try {
-        // Check the MySQL database connection
-        const connection = await db.getConnection();
+        const [records] = await pool.execute(
+            `SELECT resource_id, title, category, description,
+                    created_at, updated_at
+             FROM cyber_resources
+             WHERE user_id = ?
+             ORDER BY created_at DESC`,
+            [req.session.user.user_id]
+        );
 
-        console.log("Connected to cybersecurity_website_db successfully.");
+        res.json({ records });
 
-        connection.release();
+    } catch (error) {
+        console.error("Read error:", error);
 
-        // Start the Express server
-        app.listen(PORT, () => {
-            console.log(
-                `BlueShield Cyber server running at http://localhost:${PORT}`
-            );
+        res.status(500).json({
+            message: "Could not load resources."
+        });
+    }
+});
+
+// --------------------------------------------------
+// CREATE RESOURCE
+// --------------------------------------------------
+
+app.post("/api/resources", requireLogin, async (req, res) => {
+    try {
+        const { title, category, description } = req.body;
+
+        if (!title || !category || !description) {
+            return res.status(400).json({
+                message: "Complete all resource fields."
+            });
+        }
+
+        const [result] = await pool.execute(
+            `INSERT INTO cyber_resources
+             (user_id, title, category, description)
+             VALUES (?, ?, ?, ?)`,
+            [
+                req.session.user.user_id,
+                title,
+                category,
+                description
+            ]
+        );
+
+        res.status(201).json({
+            success: true,
+            message: "Resource created.",
+            resource_id: result.insertId
         });
 
     } catch (error) {
-        console.error("Could not connect to the database.");
-        console.error(error.message);
+        console.error("Create error:", error);
+
+        res.status(500).json({
+            message: "Could not create resource."
+        });
+    }
+});
+
+// --------------------------------------------------
+// UPDATE RESOURCE
+// --------------------------------------------------
+
+app.put("/api/resources/:id", requireLogin, async (req, res) => {
+    try {
+        const { title, category, description } = req.body;
+        const resourceId = Number(req.params.id);
+
+        if (!Number.isInteger(resourceId) || resourceId < 1) {
+            return res.status(400).json({
+                message: "Invalid resource ID."
+            });
+        }
+
+        if (!title || !category || !description) {
+            return res.status(400).json({
+                message: "Complete all resource fields."
+            });
+        }
+
+        const [result] = await pool.execute(
+            `UPDATE cyber_resources
+             SET title = ?, category = ?, description = ?
+             WHERE resource_id = ? AND user_id = ?`,
+            [
+                title,
+                category,
+                description,
+                resourceId,
+                req.session.user.user_id
+            ]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Resource not found."
+            });
+        }
+
+        res.json({
+            success: true,
+            message: "Resource updated."
+        });
+
+    } catch (error) {
+        console.error("Update error:", error);
+
+        res.status(500).json({
+            message: "Could not update resource."
+        });
+    }
+});
+
+// --------------------------------------------------
+// DELETE RESOURCE
+// --------------------------------------------------
+
+app.delete("/api/resources/:id", requireLogin, async (req, res) => {
+    try {
+        const resourceId = Number(req.params.id);
+
+        if (!Number.isInteger(resourceId) || resourceId < 1) {
+            return res.status(400).json({
+                message: "Invalid resource ID."
+            });
+        }
+
+        const [result] = await pool.execute(
+            `DELETE FROM cyber_resources
+             WHERE resource_id = ? AND user_id = ?`,
+            [
+                resourceId,
+                req.session.user.user_id
+            ]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Resource not found."
+            });
+        }
+
+        res.json({
+            success: true,
+            message: "Resource deleted."
+        });
+
+    } catch (error) {
+        console.error("Delete error:", error);
+
+        res.status(500).json({
+            message: "Could not delete resource."
+        });
+    }
+});
+
+// --------------------------------------------------
+// CUSTOM 404 PAGE
+// --------------------------------------------------
+
+app.use((req, res) => {
+    const notFoundPage = path.join(WEBSITE_DIR, "404.html");
+
+    if (fs.existsSync(notFoundPage)) {
+        return res.status(404).sendFile(notFoundPage);
+    }
+
+    res.status(404).send("Page not found.");
+});
+
+// --------------------------------------------------
+// START SERVER
+// --------------------------------------------------
+
+async function startServer() {
+    try {
+        await pool.query("SELECT 1");
+
+        console.log("MySQL connection successful.");
+
+        app.listen(PORT, () => {
+            console.log("------------------------------------");
+            console.log("BlueShield Cyber is running.");
+            console.log(`Website: http://localhost:${PORT}`);
+            console.log("------------------------------------");
+        });
+
+    } catch (error) {
+        console.error("Database connection failed:", error);
         process.exit(1);
     }
 }
