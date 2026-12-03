@@ -1,191 +1,186 @@
+ 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Page character encoding and responsive layout -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Browser tab title -->
-    <title>BlueShield Cyber | Skills and Toolkit</title>
-
-    <!-- Load the shared external stylesheet -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Load the theme-switching JavaScript -->
-    <script src="script.js" defer></script>
+    <title>Cybersecurity Skills | BlueShield Cyber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-    <!-- Website header and navigation -->
-    <header>
-        <div class="header-content">
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
+        </nav>
+    </div>
+</header>
 
-            <h1>Cybersecurity Skills &amp; Toolkit</h1>
-
-            <p>Build the knowledge needed to understand digital security.</p>
-
-            <!-- Navigation links to the other pages -->
-            <nav aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="careers.html">Careers</a>
-                <a href="skills.html">Skills &amp; Toolkit</a>
-                <a href="about.html">About</a>
-            </nav>
-
-            <!-- Light and dark theme toggle button -->
-            <button
-                id="theme_toggler"
-                class="theme-toggle"
-                type="button"
-                aria-label="Switch to dark mode"
-                aria-pressed="false"
-            >
-                🌙 Switch to Dark Mode
-            </button>
-
+<main>
+    <section class="page-heading">
+        <div class="container">
+            <h1>Cybersecurity Skills</h1>
+            <p>
+                Explore the technical and professional abilities
+                that help cybersecurity professionals protect systems.
+            </p>
         </div>
-    </header>
+    </section>
 
-    <!-- Main content of the Skills page -->
-    <main>
+    <section class="page-section">
+        <div class="container feature-grid">
+            <div class="feature-copy">
+                <h2>Develop the Right Skills</h2>
+                <p>
+                    Cybersecurity combines technical knowledge,
+                    analytical thinking, communication, and
+                    problem-solving.
+                </p>
+                <p>
+                    Building a strong foundation in networking,
+                    operating systems, programming, and security
+                    concepts can help prepare individuals for
+                    different cybersecurity roles.
+                </p>
+            </div>
 
-        <!-- Introduction and cybersecurity skills image -->
-        <section class="hero">
+            <img class="feature-image"
+                 src="/images/cybersecurity-skills.jpg"
+                 alt="Cybersecurity skills and technical learning">
+        </div>
+    </section>
 
-            <h2>Skills for Cybersecurity</h2>
+    <section class="page-section bg-white">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Important Technical Skills</h2>
+                <p>
+                    These technical foundations are useful across
+                    many areas of cybersecurity.
+                </p>
+            </div>
 
-            <p>
-                Cybersecurity combines technical knowledge with careful
-                thinking and problem-solving. Beginners can start with
-                networking, operating systems, programming, and security basics.
+            <div class="card-grid">
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Networking</h3>
+                        <p>
+                            Understand IP addresses, ports, protocols,
+                            routers, firewalls, and how devices communicate.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Programming</h3>
+                        <p>
+                            Learn programming and scripting to automate
+                            tasks, analyze information, and understand
+                            how software operates.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Operating Systems</h3>
+                        <p>
+                            Become familiar with Windows and Linux,
+                            system administration, permissions,
+                            processes, and command-line tools.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Threat Analysis</h3>
+                        <p>
+                            Identify suspicious activity, evaluate
+                            security risks, and understand common
+                            cyber threats.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Problem-Solving</h3>
+                        <p>
+                            Analyze technical issues, investigate
+                            possible causes, and develop effective
+                            solutions.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Communication</h3>
+                        <p>
+                            Explain security findings clearly and
+                            document technical work for other
+                            professionals and organizations.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="container info-panel">
+            <h2 class="text-2xl font-extrabold mb-3">
+                Continue Learning
+            </h2>
+            <p class="muted">
+                Students at Georgia State University can explore
+                additional professional learning resources through
+                LinkedIn Learning.
             </p>
+            <a class="button mt-4"
+               href="https://technology.gsu.edu/technology-services/technology-professional-training/linkedin-learning/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Explore GSU LinkedIn Learning ↗
+            </a>
+        </div>
+    </section>
+</main>
 
-            <!-- Skills image: original dimensions 1414 x 742 -->
-            <img
-                src="images/cybersecurity-skills.jpg"
-                alt="Illustration representing cybersecurity skills, tools, and technologies"
-                width="1414"
-                height="742"
-                loading="lazy"
-            >
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
+            </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/login.html">Login</a>
+        </div>
+    </div>
+</footer>
 
-        </section>
-
-        <!-- Important cybersecurity skills -->
-        <section class="content-section">
-
-            <h2>Important Skills</h2>
-
-            <ul>
-                <li>
-                    <strong>Networking:</strong>
-                    Understand IP addresses, ports, and protocols.
-                </li>
-
-                <li>
-                    <strong>Operating systems:</strong>
-                    Learn basic Windows and Linux commands.
-                </li>
-
-                <li>
-                    <strong>Programming:</strong>
-                    Practice languages such as Python or C.
-                </li>
-
-                <li>
-                    <strong>Problem-solving:</strong>
-                    Analyze issues and work through possible solutions.
-                </li>
-
-                <li>
-                    <strong>Communication:</strong>
-                    Explain security problems and solutions clearly.
-                </li>
-            </ul>
-
-        </section>
-
-        <!-- Table explaining common cybersecurity tools -->
-        <section class="content-section">
-
-            <h2>Cybersecurity Toolkit</h2>
-
-            <p>
-                The following table gives examples of tools and concepts
-                that beginners may encounter while learning cybersecurity.
-            </p>
-
-            <table>
-
-                <!-- Table column headings -->
-                <thead>
-                    <tr>
-                        <th>Tool or Skill</th>
-                        <th>Purpose</th>
-                        <th>Example Use</th>
-                    </tr>
-                </thead>
-
-                <!-- Table information -->
-                <tbody>
-
-                    <tr>
-                        <td>Linux command line</td>
-                        <td>Manage files and interact with the operating system.</td>
-                        <td>Practice navigation, permissions, and processes.</td>
-                    </tr>
-
-                    <tr>
-                        <td>Wireshark</td>
-                        <td>Inspect network traffic.</td>
-                        <td>Study network protocols in an authorized lab.</td>
-                    </tr>
-
-                    <tr>
-                        <td>Nmap</td>
-                        <td>Discover hosts and services on a network.</td>
-                        <td>Scan systems you own or have permission to test.</td>
-                    </tr>
-
-                    <tr>
-                        <td>Python</td>
-                        <td>Write scripts to automate tasks and analyze data.</td>
-                        <td>Process sample security logs.</td>
-                    </tr>
-
-                    <tr>
-                        <td>Networking fundamentals</td>
-                        <td>Understand how devices communicate.</td>
-                        <td>Learn about IP addresses, DNS, and ports.</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
-
-        <!-- Responsible cybersecurity practice -->
-        <section class="content-section">
-
-            <h2>Practice Safely</h2>
-
-            <p>
-                Use practice labs, sample data, and systems you own or have
-                explicit permission to test. Never scan or test someone
-                else's systems without authorization.
-            </p>
-
-        </section>
-
-    </main>
-
-    <!-- Footer displayed at the bottom of the page -->
-    <footer>
-        <p>&copy; 2026 BlueShield Cyber | Cybersecurity Education</p>
-    </footer>
-
+<script src="/app.js"></script>
 </body>
 </html>
