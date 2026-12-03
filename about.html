@@ -1,147 +1,184 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Page character encoding and responsive layout -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Browser tab title -->
-    <title>BlueShield Cyber | About</title>
-
-    <!-- Load the shared external stylesheet -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Load the theme-switching JavaScript -->
-    <script src="script.js" defer></script>
+    <title>About | BlueShield Cyber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-    <!-- Website header and navigation -->
-    <header>
-        <div class="header-content">
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
+        </nav>
+    </div>
+</header>
 
+<main>
+    <section class="page-heading">
+        <div class="container">
             <h1>About BlueShield Cyber</h1>
-
-            <p>Learn about the purpose behind this website.</p>
-
-            <!-- Navigation links to the other pages -->
-            <nav aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="careers.html">Careers</a>
-                <a href="skills.html">Skills &amp; Toolkit</a>
-                <a href="about.html">About</a>
-            </nav>
-
-            <!-- Light and dark theme toggle button -->
-            <button
-                id="theme_toggler"
-                class="theme-toggle"
-                type="button"
-                aria-label="Switch to dark mode"
-                aria-pressed="false"
-            >
-                🌙 Switch to Dark Mode
-            </button>
-
+            <p>
+                Learn about the purpose of this website and its focus
+                on cybersecurity education and professional development.
+            </p>
         </div>
-    </header>
+    </section>
 
-    <!-- Main content of the About page -->
-    <main>
+    <section class="page-section">
+        <div class="container feature-grid">
+            <div class="feature-copy">
+                <h2>Understanding Cybersecurity</h2>
+                <p>
+                    Cybersecurity involves protecting computers, networks,
+                    applications, and sensitive information from digital
+                    threats and unauthorized access.
+                </p>
+                <p>
+                    As technology becomes increasingly important in
+                    everyday life, cybersecurity professionals help
+                    organizations identify risks, secure systems, and
+                    respond to security incidents.
+                </p>
+                <p>
+                    BlueShield Cyber was created to introduce visitors
+                    to cybersecurity concepts, career opportunities,
+                    and the skills needed to pursue this field.
+                </p>
+            </div>
 
-        <!-- Explain the purpose of the website -->
-        <section class="hero">
+            <img class="feature-image"
+                 src="/images/cybersecurity-shield.jpg"
+                 alt="Digital shield representing cybersecurity protection">
+        </div>
+    </section>
 
-            <h2>Why I Created This Website</h2>
+    <section class="page-section bg-white">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Purpose</h2>
+                <p>
+                    Making cybersecurity information easier to explore
+                    for students and individuals interested in technology.
+                </p>
+            </div>
 
-            <p>
-                I created BlueShield Cyber to introduce people to cybersecurity
-                and explain why protecting information online is important.
-                Cybersecurity can seem complicated when someone is first
-                learning about it, so this website presents the subject
-                in a straightforward and beginner-friendly way.
-            </p>
+            <div class="card-grid">
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Education</h3>
+                        <p>
+                            Introduce visitors to important cybersecurity
+                            concepts and security practices.
+                        </p>
+                    </div>
+                </article>
 
-        </section>
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Career Awareness</h3>
+                        <p>
+                            Provide information about different roles
+                            and opportunities in the cybersecurity industry.
+                        </p>
+                    </div>
+                </article>
 
-        <!-- Explain the motivation behind the project -->
-        <section class="content-section">
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Skill Development</h3>
+                        <p>
+                            Highlight technical and professional skills
+                            that are useful in cybersecurity.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
-            <h2>My Motivation</h2>
+    <section class="page-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>About the Developer</h2>
+                <p>Learn more about the person behind BlueShield Cyber.</p>
+            </div>
 
-            <p>
-                My interest in computer science and cybersecurity motivated
-                me to explore the different ways technology can be protected.
-                I wanted to create a website that brings together information
-                about cybersecurity careers, useful skills, and common tools.
-            </p>
+            <div class="profile-card">
+                <p class="text-sm uppercase tracking-widest font-bold text-blue-700">
+                    Website Developer
+                </p>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">
+                    Kobe Leverett
+                </h2>
+                <p class="muted mt-3">
+                    Computer Science student at Georgia State University
+                    with an interest in cybersecurity and technology.
+                    BlueShield Cyber reflects my interest in learning
+                    about digital security, exploring career opportunities,
+                    and helping others understand the cybersecurity field.
+                </p>
 
-            <p>
-                I also wanted the website to have a clear layout that makes
-                it easy for visitors to move between topics and find
-                information without feeling overwhelmed.
-            </p>
+                <div class="mt-7">
+                    <h3 class="text-lg font-bold text-slate-900">
+                        Where You Can Find Me
+                    </h3>
 
-        </section>
+                    <div class="social-links">
+                        <a class="social-link"
+                           href="https://www.linkedin.com/in/kobe-leverett-03022b222/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile ↗
+                        </a>
 
-        <!-- Identify the website's intended audience -->
-        <section class="content-section">
+                        <a class="social-link"
+                           href="https://github.com/mellowkobe224"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub Profile ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
-            <h2>Who This Website Is For</h2>
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
+            </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/index.html">Home</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+        </div>
+    </div>
+</footer>
 
-            <p>
-                BlueShield Cyber is intended for students, beginners, and
-                anyone curious about online safety or cybersecurity as
-                a career. Visitors can use the pages to explore career
-                options, learn about technical skills, and understand
-                some basic security tools.
-            </p>
-
-        </section>
-
-        <!-- Links to professional and coding communities -->
-        <section class="content-section">
-
-            <h2>Connect and Learn More</h2>
-
-            <p>
-                You can learn more about cybersecurity through professional
-                communities, coding projects, and hands-on practice in
-                authorized environments.
-            </p>
-
-            <ul>
-                <li>
-                    <a
-                        href="https://www.linkedin.com/in/kobe-leverett-03022b222/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        LinkedIn
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="https://github.com/mellowkobe224"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-                </li>
-            </ul>
-
-        </section>
-
-    </main>
-
-    <!-- Footer displayed at the bottom of the page -->
-    <footer>
-        <p>&copy; 2026 BlueShield Cyber | Cybersecurity Education</p>
-    </footer>
-
+<script src="/app.js"></script>
 </body>
 </html>
