@@ -1,156 +1,167 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Page character encoding and responsive layout -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Browser tab title -->
-    <title>BlueShield Cyber | Careers</title>
-
-    <!-- Load the shared external stylesheet -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Load the theme-switching JavaScript -->
-    <script src="script.js" defer></script>
+    <title>Cybersecurity Careers | BlueShield Cyber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-    <!-- Website header and navigation -->
-    <header>
-        <div class="header-content">
+<header class="site-header">
+    <div class="nav-container">
+        <a class="brand" href="/index.html">
+            <img class="brand-logo" src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+            <span>BlueShield Cyber</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html" data-auth-link>Login</a>
+            <a href="/register.html" data-auth-link class="nav-cta">Register</a>
+            <span class="user-greeting" data-user-slot></span>
+            <a href="/profile" data-member-link>Profile</a>
+            <a href="/dashboard" data-member-link>Dashboard</a>
+            <button type="button" data-logout style="display:none">Logout</button>
+        </nav>
+    </div>
+</header>
 
+<main>
+    <section class="page-heading">
+        <div class="container">
             <h1>Cybersecurity Careers</h1>
-
-            <p>Explore career paths in digital security.</p>
-
-            <!-- Navigation links to the other pages -->
-            <nav aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="careers.html">Careers</a>
-                <a href="skills.html">Skills &amp; Toolkit</a>
-                <a href="about.html">About</a>
-            </nav>
-
-            <!-- Light and dark theme toggle button -->
-            <button
-                id="theme_toggler"
-                class="theme-toggle"
-                type="button"
-                aria-label="Switch to dark mode"
-                aria-pressed="false"
-            >
-                🌙 Switch to Dark Mode
-            </button>
-
-        </div>
-    </header>
-
-    <!-- Main content of the Careers page -->
-    <main>
-
-        <!-- Introduction and career image -->
-        <section class="hero">
-
-            <h2>Explore Cybersecurity Jobs</h2>
-
             <p>
-                Cybersecurity professionals help organizations protect
-                their systems, investigate suspicious activity, and reduce
-                security risks. Different jobs focus on different parts
-                of this work.
+                Explore professional opportunities in protecting
+                digital systems, networks, and information.
             </p>
+        </div>
+    </section>
 
-            <!-- Career image: original dimensions 960 x 475 -->
-            <img
-                src="images/cybersecurity-career.jpg"
-                alt="Illustration representing cybersecurity careers and professional opportunities"
-                width="960"
-                height="475"
-                loading="lazy"
-            >
-
-        </section>
-
-        <!-- Examples of cybersecurity careers -->
-        <section class="content-section">
-
-            <h2>Career Options</h2>
-
-            <div class="card-grid">
-
-                <!-- Security analyst description -->
-                <article class="card">
-                    <h3>Security Analyst</h3>
-
-                    <p>
-                        Monitors systems, reviews alerts, and investigates
-                        suspicious activity to help protect an organization.
-                    </p>
-                </article>
-
-                <!-- Penetration tester description -->
-                <article class="card">
-                    <h3>Penetration Tester</h3>
-
-                    <p>
-                        Tests authorized systems for security weaknesses
-                        and helps organizations fix them.
-                    </p>
-                </article>
-
-                <!-- Incident responder description -->
-                <article class="card">
-                    <h3>Incident Responder</h3>
-
-                    <p>
-                        Helps investigate security incidents, limit damage,
-                        and restore affected systems.
-                    </p>
-                </article>
-
-                <!-- Security engineer description -->
-                <article class="card">
-                    <h3>Security Engineer</h3>
-
-                    <p>
-                        Builds, configures, and maintains security systems
-                        that protect networks and information.
-                    </p>
-                </article>
-
+    <section class="page-section">
+        <div class="container feature-grid">
+            <div class="feature-copy">
+                <h2>Build a Career in Cybersecurity</h2>
+                <p>
+                    Cybersecurity offers opportunities for people
+                    interested in technology, investigation, networking,
+                    programming, and problem-solving.
+                </p>
+                <p>
+                    Professionals work to identify vulnerabilities,
+                    monitor systems, investigate security incidents,
+                    and help organizations reduce digital risks.
+                </p>
             </div>
 
-        </section>
+            <img class="feature-image"
+                 src="/images/cybersecurity-career.jpg"
+                 alt="Cybersecurity career and technology workspace">
+        </div>
+    </section>
 
-        <!-- Steps for preparing for a cybersecurity career -->
-        <section class="content-section">
+    <section class="page-section bg-white">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Popular Career Paths</h2>
+                <p>
+                    These are examples of roles within the cybersecurity
+                    industry.
+                </p>
+            </div>
 
-            <h2>Preparing for a Career</h2>
+            <div class="card-grid">
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Security Analyst</h3>
+                        <p>
+                            Monitors networks and systems, reviews security
+                            alerts, investigates suspicious activity, and
+                            helps organizations respond to threats.
+                        </p>
+                    </div>
+                </article>
 
-            <p>
-                Students interested in cybersecurity can start by building
-                a foundation in computer science and information security.
-            </p>
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Penetration Tester</h3>
+                        <p>
+                            Tests applications and systems for security
+                            weaknesses and documents vulnerabilities so
+                            organizations can address them.
+                        </p>
+                    </div>
+                </article>
 
-            <ul>
-                <li>Learn networking and operating system fundamentals.</li>
-                <li>Practice programming and basic scripting.</li>
-                <li>Study common threats and security defenses.</li>
-                <li>Build projects in legal, controlled practice environments.</li>
-                <li>Develop communication and problem-solving skills.</li>
-            </ul>
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Security Engineer</h3>
+                        <p>
+                            Designs, implements, and maintains security
+                            systems that help protect an organization's
+                            technology infrastructure.
+                        </p>
+                    </div>
+                </article>
 
-        </section>
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Digital Forensics Analyst</h3>
+                        <p>
+                            Examines digital evidence and helps investigate
+                            security incidents and other technology-related
+                            events.
+                        </p>
+                    </div>
+                </article>
 
-    </main>
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Network Security Specialist</h3>
+                        <p>
+                            Helps secure network infrastructure through
+                            monitoring, configuration, access controls,
+                            and security policies.
+                        </p>
+                    </div>
+                </article>
 
-    <!-- Footer displayed at the bottom of the page -->
-    <footer>
-        <p>&copy; 2026 BlueShield Cyber | Cybersecurity Education</p>
-    </footer>
+                <article class="content-card">
+                    <div class="content-card-body">
+                        <h3>Security Consultant</h3>
+                        <p>
+                            Advises organizations on security risks,
+                            protection strategies, and improvements
+                            to their security practices.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
 
+<footer class="site-footer">
+    <div class="footer-container">
+        <div>
+            <a class="footer-brand" href="/index.html">
+                <img src="/images/blueshield-logo.jpg" alt="BlueShield Cyber logo">
+                <span>BlueShield Cyber</span>
+            </a>
+            <p>Building cybersecurity awareness and career readiness.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/login.html">Login</a>
+        </div>
+    </div>
+</footer>
+
+<script src="/app.js"></script>
 </body>
 </html>
